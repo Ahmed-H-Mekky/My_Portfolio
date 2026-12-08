@@ -19,7 +19,7 @@ class PortfolioApp extends StatelessWidget {
       child: Consumer<ThemeManager>(
         builder: (context, themeManager, child) {
           return MaterialApp(
-            title: 'Youssef Mahmoud Portfolio',
+            title: 'Ahmed Mekky Portfolio',
             debugShowCheckedModeBanner: false,
             theme: themeManager.currentTheme,
             home: PortfolioTabsView(),

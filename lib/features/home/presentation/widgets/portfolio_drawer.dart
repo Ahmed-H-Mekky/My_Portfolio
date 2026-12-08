@@ -155,21 +155,14 @@ class _PortfolioDrawerState extends State<PortfolioDrawer> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Container(
-                  width: 90,
-                  height: 90,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.4),
-                      width: 1.5,
-                    ),
-                  ),
+                // Rounded Logo
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
                   child: Image.asset(
                     _logoPath,
-                    fit: BoxFit.contain,
+                    width: 90,
+                    height: 90,
+                    fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return const Icon(
                         Icons.code_rounded,
@@ -298,9 +291,11 @@ class _PortfolioDrawerState extends State<PortfolioDrawer> {
         children: [
           Text(
             'Flutter Developer',
-            style: TextStyle(fontSize: 11, color: theme.hintColor),
+            style: TextStyle(fontSize: 17, color: theme.hintColor),
           ),
+
           const SizedBox(height: 5),
+
           const Text(
             'Ahmed Mekky',
             style: TextStyle(

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 import '../../../../core/utils/responsive.dart';
 import 'download_button.dart';
 import 'hire_me_button.dart';
@@ -27,6 +28,9 @@ class _HomeSectionState extends State<HomeSection> {
     final jsonString = await DefaultAssetBundle.of(
       context,
     ).loadString('assets/cv_info.json');
+
+    if (!mounted) return;
+
     setState(() {
       _profileData = json.decode(jsonString);
     });
@@ -108,7 +112,6 @@ class _HomeSectionState extends State<HomeSection> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ProfileAvatarSection(image: image),
-
         const SizedBox(height: 30),
         _buildIntroSection(context, name, title, social, cv),
       ],
@@ -127,15 +130,16 @@ class _HomeSectionState extends State<HomeSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Personal Logo
-        Image.asset(
-          'assets/my_logo.webp',
-          width: 110,
-          height: 110,
-          fit: BoxFit.contain,
-        ),
-
-        const SizedBox(height: 15),
+        // Personal Logo - Desktop & Tablet Only
+        if (!Responsive.isMobile(context)) ...[
+          Image.asset(
+            'assets/my_logo.webp',
+            width: 110,
+            height: 110,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(height: 15),
+        ],
 
         Text(
           "Hi, I am",
@@ -144,7 +148,9 @@ class _HomeSectionState extends State<HomeSection> {
             fontSize: Responsive.isDesktop(context) ? 22 : 18,
           ),
         ),
+
         const SizedBox(height: 8),
+
         Text(
           name,
           style: TextStyle(
@@ -153,7 +159,9 @@ class _HomeSectionState extends State<HomeSection> {
             fontSize: Responsive.isDesktop(context) ? 32 : 24,
           ),
         ),
+
         const SizedBox(height: 8),
+
         Text(
           title,
           style: TextStyle(
@@ -162,9 +170,10 @@ class _HomeSectionState extends State<HomeSection> {
             fontSize: Responsive.isDesktop(context) ? 48 : 28,
           ),
         ),
+
         const SizedBox(height: 24),
 
-        // 🌐 Social Icons
+        // Social Icons
         Row(
           children: [
             SocialMedia(
@@ -185,6 +194,7 @@ class _HomeSectionState extends State<HomeSection> {
             SocialMedia(icon: FontAwesomeIcons.github, link: social['github']),
           ],
         ),
+
         const SizedBox(height: 30),
 
         Wrap(
@@ -194,6 +204,7 @@ class _HomeSectionState extends State<HomeSection> {
             DownloadCVButton(),
           ],
         ),
+
         const SizedBox(height: 40),
       ],
     );
