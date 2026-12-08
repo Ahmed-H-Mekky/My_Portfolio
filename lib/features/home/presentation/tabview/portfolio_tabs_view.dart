@@ -57,7 +57,12 @@ class _PortfolioTabsViewState extends State<PortfolioTabsView>
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ).createShader(bounds),
-          child: const Icon(Icons.code, size: 40, color: Colors.white),
+          child: Image.asset(
+            'assets/my_logo.webp',
+            width: 50,
+            height: 50,
+            fit: BoxFit.contain,
+          ),
         ),
       ),
       drawer: PortfolioDrawer(tabController: _tabController, tabs: _tabs),

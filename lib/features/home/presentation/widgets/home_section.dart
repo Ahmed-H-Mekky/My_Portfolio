@@ -127,6 +127,16 @@ class _HomeSectionState extends State<HomeSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Personal Logo
+        Image.asset(
+          'assets/my_logo.webp',
+          width: 110,
+          height: 110,
+          fit: BoxFit.contain,
+        ),
+
+        const SizedBox(height: 15),
+
         Text(
           "Hi, I am",
           style: TextStyle(
