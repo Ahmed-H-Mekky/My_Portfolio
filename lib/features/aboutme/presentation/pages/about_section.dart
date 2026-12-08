@@ -9,12 +9,12 @@ class AboutSection extends StatelessWidget {
     final skills = [
       {'name': 'Flutter', 'percent': 1.0},
       {'name': 'Dart', 'percent': 1.0},
+      {'name': 'REST APIs', 'percent': 1},
+      {'name': 'Firebase', 'percent': 1},
+      {'name': 'BLoC & Cubit & Provider', 'percent': 1},
+      {'name': 'Clean Architecture & MVVM', 'percent': 1},
       {'name': 'Git / GitHub', 'percent': 1.0},
       {'name': 'UI Implementation', 'percent': 1.0},
-      {'name': 'Firebase', 'percent': 1},
-      {'name': 'REST APIs', 'percent': 1},
-      {'name': 'Bloc & MVVM', 'percent': 1},
-      {'name': 'Clean Architecture', 'percent': 1},
     ];
 
     return Scaffold(

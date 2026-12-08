@@ -32,7 +32,6 @@ class _PortfolioTabsViewState extends State<PortfolioTabsView>
     _tabController.addListener(_onTabChanged);
   }
 
-  // Update selected tab
   void _onTabChanged() {
     if (mounted) {
       setState(() {});
@@ -46,14 +45,12 @@ class _PortfolioTabsViewState extends State<PortfolioTabsView>
     super.dispose();
   }
 
-  // Navigate to next tab (Right side)
   void _goNextTab() {
     if (_tabController.index < _tabs.length - 1) {
       _tabController.animateTo(_tabController.index + 1);
     }
   }
 
-  // Navigate to previous tab (Left side)
   void _goPreviousTab() {
     if (_tabController.index > 0) {
       _tabController.animateTo(_tabController.index - 1);
@@ -77,19 +74,9 @@ class _PortfolioTabsViewState extends State<PortfolioTabsView>
       appBar: AppBar(
         toolbarHeight: 70,
         centerTitle: true,
-        title: ShaderMask(
-          shaderCallback:
-              (bounds) => const LinearGradient(
-                colors: [Colors.blue, Colors.deepPurpleAccent],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ).createShader(bounds),
-          child: Image.asset(
-            'assets/my_logo.webp',
-            width: 50,
-            height: 50,
-            fit: BoxFit.contain,
-          ),
+        title: Text(
+          _tabs[_tabController.index],
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ),
       drawer: PortfolioDrawer(tabController: _tabController, tabs: _tabs),

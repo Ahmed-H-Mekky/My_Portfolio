@@ -1,9 +1,11 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'dart:html' as html; // ← مهم للويب
+
+import 'dart:html' as html;
 
 class ContactMeSection extends StatefulWidget {
   const ContactMeSection({super.key});
@@ -16,6 +18,7 @@ class _ContactMeSectionState extends State<ContactMeSection> {
   Map<String, dynamic>? _profileData;
 
   final _formKey = GlobalKey<FormState>();
+
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -29,22 +32,93 @@ class _ContactMeSectionState extends State<ContactMeSection> {
     loadData();
   }
 
-  Future<void> loadData() async {
-    final jsonString = await DefaultAssetBundle.of(
-      context,
-    ).loadString('assets/cv_info.json');
-    setState(() {
-      _profileData = json.decode(jsonString);
-    });
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _serviceController.dispose();
+    _timelineController.dispose();
+    _detailsController.dispose();
+    super.dispose();
   }
 
+  Future<void> loadData() async {
+    try {
+      final jsonString = await DefaultAssetBundle.of(
+        context,
+      ).loadString('assets/cv_info.json');
+
+      if (!mounted) return;
+
+      setState(() {
+        _profileData = json.decode(jsonString);
+      });
+    } catch (e) {
+      debugPrint('Failed to load profile data: $e');
+    }
+  }
+
+  // Open Email
+  Future<void> _openEmail(String email) async {
+    final uri = Uri(scheme: 'mailto', path: email);
+
+    await _launchUrl(uri);
+  }
+
+  // Open Phone Dialer
+  Future<void> _openPhone(String phone) async {
+    final cleanPhone = phone.replaceAll(RegExp(r'[\s()-]'), '');
+
+    final uri = Uri(scheme: 'tel', path: cleanPhone);
+
+    await _launchUrl(uri);
+  }
+
+  // Launch URL (Web / Mobile)
+  Future<void> _launchUrl(Uri uri) async {
+    try {
+      if (kIsWeb) {
+        final anchor =
+            html.AnchorElement(href: uri.toString())
+              ..target = '_blank'
+              ..rel = 'noopener';
+
+        anchor.click();
+      } else {
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri);
+        } else {
+          _showMessage('Could not open the application');
+        }
+      }
+    } catch (e) {
+      debugPrint('URL launch error: $e');
+      _showMessage('Something went wrong');
+    }
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  // Send Email From Form
   Future<void> _sendEmail() async {
     if (!_formKey.currentState!.validate()) return;
 
     final myEmail = _profileData?['email'];
-    if (myEmail == null) return;
+
+    if (myEmail == null || myEmail.toString().isEmpty) {
+      _showMessage('Email address is not available');
+      return;
+    }
 
     final subject = Uri.encodeComponent('New Project Inquiry');
+
     final body = Uri.encodeComponent('''
 Name: ${_nameController.text}
 Email: ${_emailController.text}
@@ -56,27 +130,24 @@ Project Details:
 ${_detailsController.text}
 ''');
 
-    final mailUrl = 'mailto:$myEmail?subject=$subject&body=$body';
+    final mailUrl = Uri.parse('mailto:$myEmail?subject=$subject&body=$body');
 
     if (kIsWeb) {
-      final anchor = html.AnchorElement(href: mailUrl);
-      anchor.target = '_blank';
+      final anchor =
+          html.AnchorElement(href: mailUrl.toString())
+            ..target = '_blank'
+            ..rel = 'noopener';
+
       anchor.click();
     } else {
-      final uri = Uri.parse(mailUrl);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open email app')),
-        );
-      }
+      await _launchUrl(mailUrl);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.of(context).size.width > 700;
+
     final myEmail = _profileData?['email'] ?? 'example@email.com';
     final myNumber = _profileData?['phone_number'] ?? '+201000000000';
 
@@ -100,16 +171,16 @@ ${_detailsController.text}
             ],
           ],
         );
-      } else {
-        return Column(
-          children: [
-            for (int i = 0; i < children.length; i++) ...[
-              children[i],
-              if (i < children.length - 1) const SizedBox(height: 16),
-            ],
-          ],
-        );
       }
+
+      return Column(
+        children: [
+          for (int i = 0; i < children.length; i++) ...[
+            children[i],
+            if (i < children.length - 1) const SizedBox(height: 16),
+          ],
+        ],
+      );
     }
 
     return Container(
@@ -128,11 +199,14 @@ ${_detailsController.text}
                   fontWeight: FontWeight.bold,
                 ),
               ),
+
               const SizedBox(height: 8),
+
               const Text(
                 "Cultivating Connections: Reach Out And Connect With Me",
                 style: TextStyle(color: Colors.white54),
               ),
+
               const SizedBox(height: 24),
 
               Form(
@@ -144,15 +218,34 @@ ${_detailsController.text}
                         controller: _nameController,
                         decoration: inputDecoration.copyWith(hintText: "Name"),
                         style: const TextStyle(color: Colors.white),
-                        validator: (v) => v!.isEmpty ? 'Required' : null,
+                        validator:
+                            (v) =>
+                                v == null || v.trim().isEmpty
+                                    ? 'Required'
+                                    : null,
                       ),
+
                       TextFormField(
                         controller: _emailController,
                         decoration: inputDecoration.copyWith(hintText: "Email"),
                         style: const TextStyle(color: Colors.white),
-                        validator: (v) => v!.isEmpty ? 'Required' : null,
+                        keyboardType: TextInputType.emailAddress,
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) {
+                            return 'Required';
+                          }
+
+                          if (!RegExp(
+                            r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                          ).hasMatch(v.trim())) {
+                            return 'Invalid email';
+                          }
+
+                          return null;
+                        },
                       ),
                     ]),
+
                     const SizedBox(height: 16),
 
                     buildRow([
@@ -162,7 +255,9 @@ ${_detailsController.text}
                           hintText: "Phone Number",
                         ),
                         style: const TextStyle(color: Colors.white),
+                        keyboardType: TextInputType.phone,
                       ),
+
                       TextFormField(
                         controller: _serviceController,
                         decoration: inputDecoration.copyWith(
@@ -171,6 +266,7 @@ ${_detailsController.text}
                         style: const TextStyle(color: Colors.white),
                       ),
                     ]),
+
                     const SizedBox(height: 16),
 
                     buildRow([
@@ -181,6 +277,7 @@ ${_detailsController.text}
                         ),
                         style: const TextStyle(color: Colors.white),
                       ),
+
                       TextFormField(
                         controller: _detailsController,
                         decoration: inputDecoration.copyWith(
@@ -190,6 +287,7 @@ ${_detailsController.text}
                         maxLines: isWide ? 4 : 5,
                       ),
                     ]),
+
                     const SizedBox(height: 24),
 
                     Align(
@@ -217,22 +315,27 @@ ${_detailsController.text}
               ),
 
               const SizedBox(height: 40),
+
               const Divider(color: Colors.white24),
 
-              // 📩 الإيميل ورقم الواتساب
               const SizedBox(height: 20),
+
               if (isWide)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _buildContactItem(
                       const Icon(Icons.email, color: Colors.grey),
-                      myEmail,
+                      myEmail.toString(),
+                      onTap: () => _openEmail(myEmail.toString()),
                     ),
+
                     const SizedBox(width: 40),
+
                     _buildContactItem(
                       const FaIcon(FontAwesomeIcons.phone, color: Colors.grey),
-                      myNumber,
+                      myNumber.toString(),
+                      onTap: () => _openPhone(myNumber.toString()),
                     ),
                   ],
                 )
@@ -241,12 +344,16 @@ ${_detailsController.text}
                   children: [
                     _buildContactItem(
                       const Icon(Icons.email, color: Colors.grey),
-                      myEmail,
+                      myEmail.toString(),
+                      onTap: () => _openEmail(myEmail.toString()),
                     ),
+
                     const SizedBox(height: 12),
+
                     _buildContactItem(
                       const FaIcon(FontAwesomeIcons.phone, color: Colors.grey),
-                      myNumber,
+                      myNumber.toString(),
+                      onTap: () => _openPhone(myNumber.toString()),
                     ),
                   ],
                 ),
@@ -257,17 +364,29 @@ ${_detailsController.text}
     );
   }
 
-  Widget _buildContactItem(Widget icon, String text) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        icon,
-        const SizedBox(width: 8),
-        SelectableText(
-          text,
-          style: const TextStyle(color: Colors.white70, fontSize: 16),
+  // Clickable Contact Item
+  Widget _buildContactItem(
+    Widget icon,
+    String text, {
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            icon,
+            const SizedBox(width: 8),
+            SelectableText(
+              text,
+              style: const TextStyle(color: Colors.white70, fontSize: 16),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
