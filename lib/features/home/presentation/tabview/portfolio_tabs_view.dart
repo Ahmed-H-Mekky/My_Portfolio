@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/features/home/presentation/widgets/hire_me_button.dart';
 import 'package:provider/provider.dart';
-import 'package:my_portfolio/core/utils/size_configs.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/theme_manager.dart';
 import '../../../aboutme/presentation/pages/about_section.dart';
@@ -11,7 +10,7 @@ import '../widgets/home_section.dart';
 import '../widgets/portfolio_drawer.dart';
 
 class PortfolioTabsView extends StatefulWidget {
-  const PortfolioTabsView({Key? key}) : super(key: key);
+  const PortfolioTabsView({super.key});
 
   @override
   State<PortfolioTabsView> createState() => _PortfolioTabsViewState();

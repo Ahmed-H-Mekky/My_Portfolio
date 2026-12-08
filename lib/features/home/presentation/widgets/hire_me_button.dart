@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:html' as html;
 
 class HireMeButton extends StatefulWidget {
-  const HireMeButton({Key? key}) : super(key: key);
+  const HireMeButton({super.key});
 
   @override
   State<HireMeButton> createState() => _HireMeButtonState();

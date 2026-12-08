@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:html' as html; // ← مهم للويب
 
 class ContactMeSection extends StatefulWidget {
-  const ContactMeSection({Key? key}) : super(key: key);
+  const ContactMeSection({super.key});
 
   @override
   State<ContactMeSection> createState() => _ContactMeSectionState();
@@ -225,17 +225,29 @@ ${_detailsController.text}
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildContactItem(Icons.email, myEmail),
+                    _buildContactItem(
+                      const Icon(Icons.email, color: Colors.grey),
+                      myEmail,
+                    ),
                     const SizedBox(width: 40),
-                    _buildContactItem(FontAwesomeIcons.phone, myNumber),
+                    _buildContactItem(
+                      const FaIcon(FontAwesomeIcons.phone, color: Colors.grey),
+                      myNumber,
+                    ),
                   ],
                 )
               else
                 Column(
                   children: [
-                    _buildContactItem(Icons.email, myEmail),
+                    _buildContactItem(
+                      const Icon(Icons.email, color: Colors.grey),
+                      myEmail,
+                    ),
                     const SizedBox(height: 12),
-                    _buildContactItem(FontAwesomeIcons.phone, myNumber),
+                    _buildContactItem(
+                      const FaIcon(FontAwesomeIcons.phone, color: Colors.grey),
+                      myNumber,
+                    ),
                   ],
                 ),
             ],
@@ -245,11 +257,11 @@ ${_detailsController.text}
     );
   }
 
-  Widget _buildContactItem(IconData icon, String text) {
+  Widget _buildContactItem(Widget icon, String text) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: Colors.grey),
+        icon,
         const SizedBox(width: 8),
         SelectableText(
           text,

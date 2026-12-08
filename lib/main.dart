@@ -11,3 +11,5 @@ void main() async {
     ),
   );
 }
+
+//C:\src\flutter\bin\flutter.bat run -d chrome

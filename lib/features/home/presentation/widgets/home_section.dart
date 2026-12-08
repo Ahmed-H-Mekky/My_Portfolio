@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../../core/utils/responsive.dart';
 import 'download_button.dart';
@@ -41,7 +40,7 @@ class _HomeSectionState extends State<HomeSection> {
 
     final name = _profileData!['name'];
     final title = _profileData!['title'];
-    final image = 'assets/developer_pic.png';
+    final image = 'assets/prof.jpg';
     final social = _profileData!['social_links'];
     final cv = _profileData!['cv_path'];
 
@@ -91,7 +90,7 @@ class _HomeSectionState extends State<HomeSection> {
           flex: 2,
           child: _buildIntroSection(context, name, title, social, cv),
         ),
-        const SizedBox(width: 40),
+        const SizedBox(width: 50),
         ProfileAvatarSection(image: image),
       ],
     );

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'fullscreen_view.dart';
 
 class ProjectsCarusol extends StatelessWidget {
-  const ProjectsCarusol({Key? key, required this.images}) : super(key: key);
+  const ProjectsCarusol({super.key, required this.images});
   final List<dynamic> images;
 
   @override

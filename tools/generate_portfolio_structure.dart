@@ -76,13 +76,16 @@ class Responsive {
   }
 
   if (folder.contains('presentation/widgets')) {
-    final className =
-        fileName.split('.').first.replaceAll('_', '').replaceFirstMapped(RegExp(r'^\w'), (m) => m.group(0)!.toUpperCase());
+    final className = fileName
+        .split('.')
+        .first
+        .replaceAll('_', '')
+        .replaceFirstMapped(RegExp(r'^\w'), (m) => m.group(0)!.toUpperCase());
     return '''
 import 'package:flutter/material.dart';
 
-class ${className} extends StatelessWidget {
-  const ${className}({super.key});
+class $className extends StatelessWidget {
+  const $className({super.key});
 
   @override
   Widget build(BuildContext context) {

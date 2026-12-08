@@ -1,16 +1,15 @@
 {
-  "name": "Youssef Mahmoud",
+  "name": "Ahmed Hussein Mekky",
   "title": "Flutter Developer",
-  "email": "yossefmahmod10@gmail.com",
-  "'pic'": "assets/developer_pic.png",
+  "email": "ahmedhusseinmekky1@gmail.com",
+  "pic": "assets/prof.jpg",
   "social_links": {
-    "linkedin": "https://www.linkedin.com/in/youssef-mahmoud-56bab3251/",
-    "facebook": "https://www.facebook.com/joe.1911.zamalek",
-    "instagram": "https://www.instagram.com/yossefmahmod20/",
-    "github": "https://github.com/yossefJoe"
-
+    "linkedin": "https://www.linkedin.com/in/ahmed-mekky-flutter-developer/",
+    "facebook": "https://www.facebook.com/mido.alcabo.3",
+    "instagram": "",
+    "github": "https://github.com/Ahmed-H-Mekky"
   },
-  "cv_path": "assets/Youssef-Mahmoud-CV.pdf",
-  "phone_number": "+201125826623",
-  "whatsapp_number": "+201125826623"
+  "cv_path": "assets/ahmed_hussein_cv.pdf",
+  "phone_number": "+201500016300",
+  "whatsapp_number": "+201010252508"
 }

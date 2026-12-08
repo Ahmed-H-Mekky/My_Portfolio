@@ -6,7 +6,7 @@ import '../../../../core/utils/responsive.dart';
 class ProfileAvatarSection extends StatelessWidget {
   final String image;
 
-  const ProfileAvatarSection({Key? key, required this.image}) : super(key: key);
+  const ProfileAvatarSection({super.key, required this.image});
 
   @override
   Widget build(BuildContext context) {

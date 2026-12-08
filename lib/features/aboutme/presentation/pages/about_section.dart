@@ -33,13 +33,13 @@ class AboutSection extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              "I’m a Flutter Developer with 2 years of experience. "
-              "I’ve worked full-time, part-time, onsite, remotely, and on multiple freelance projects. "
-              "Throughout my journey, I’ve built numerous apps with clean, reusable, and maintainable code — "
-              "focusing on scalability, performance, and pixel-perfect UI implementation. "
-              "I always deliver exactly what’s required, ensuring every design is implemented precisely as intended. "
-              "I also provide ongoing support, follow up on projects continuously, "
-              "and ensure fast, efficient execution from start to finish.",
+              "I'm Ahmed Hussein, a Flutter Developer with 3 years of professional experience in mobile application development. "
+              "I have successfully developed 12+ mobile applications across different industries, including CRM, E-commerce, Healthcare, Marketplaces, Sports, and more. "
+              "I specialize in Flutter and Dart, with strong experience in Clean Architecture, MVVM, BLoC, Cubit, REST APIs, and Firebase. "
+              "Throughout my career, I've focused on building scalable, high-performance applications with clean, reusable, and maintainable code. "
+              "I'm passionate about creating pixel-perfect user interfaces, solving complex technical challenges, and turning ideas into reliable mobile solutions. "
+              "I always strive to deliver high-quality work, follow best coding practices, and build applications that provide excellent user experiences.",
+
               textAlign: TextAlign.start,
               style: TextStyle(
                 color: Colors.white70,

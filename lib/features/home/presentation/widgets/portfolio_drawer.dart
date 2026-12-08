@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 class PortfolioDrawer extends StatefulWidget {
   const PortfolioDrawer({
-    Key? key,
+    super.key,
     required this.tabController,
     required this.tabs,
-  }) : super(key: key);
+  });
   final TabController tabController;
   final List<String> tabs;
   @override

@@ -6,7 +6,7 @@ import 'dart:html' as html;
 class DownloadCVButton extends StatelessWidget {
   const DownloadCVButton({super.key});
 
-  final String filePath = 'assets/Youssef-Mahmoud-CV.pdf';
+  final String filePath = "assets/ahmed_hussein_cv.pdf";
 
   Future<void> _downloadCV(BuildContext context) async {
     try {
@@ -20,7 +20,7 @@ class DownloadCVButton extends StatelessWidget {
 
         final anchor =
             html.AnchorElement(href: url)
-              ..setAttribute('download', 'Youssef-Mahmoud-CV.pdf')
+              ..setAttribute('download', 'ahmed_hussein_cv.pdf')
               ..style.display = 'none';
 
         html.document.body!.append(anchor);
