@@ -1,59 +1,45 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'dart:html' as html;
+
+import 'package:web/web.dart' as web;
 
 class DownloadCVButton extends StatelessWidget {
   const DownloadCVButton({super.key});
 
-  final String filePath = "assets/ahmed_hussein_cv.pdf";
+  static const String filePath = 'assets/ahmed_hussein_cv.pdf';
 
-  Future<void> _downloadCV(BuildContext context) async {
+  void _downloadCV(BuildContext context) {
+    if (!kIsWeb) {
+      debugPrint('CV download is supported on web only.');
+      return;
+    }
+
     try {
-      if (kIsWeb) {
-        // ✅ للويب: تحميل الملف من assets
-        final byteData = await rootBundle.load(filePath);
-        final bytes = byteData.buffer.asUint8List();
+      final anchor =
+          web.HTMLAnchorElement()
+            ..href = filePath
+            ..download = 'ahmed_hussein_cv.pdf'
+            ..style.display = 'none';
 
-        final blob = html.Blob([bytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
+      web.document.body?.append(anchor);
+      anchor.click();
+      anchor.remove();
 
-        final anchor =
-            html.AnchorElement(href: url)
-              ..setAttribute('download', 'ahmed_hussein_cv.pdf')
-              ..style.display = 'none';
-
-        html.document.body!.append(anchor);
-        anchor.click();
-        anchor.remove();
-
-        html.Url.revokeObjectUrl(url);
-
-        // ✅ رسالة نجاح
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('✅ CV downloaded successfully!'),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
-      } else {
-        debugPrint('⚠️ Not running on web');
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('CV download started successfully!'),
+          duration: Duration(seconds: 2),
+        ),
+      );
     } catch (e) {
-      debugPrint('❌ Error downloading CV: $e');
+      debugPrint('CV download error: $e');
 
-      // ✅ رسالة خطأ
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('❌ Failed to download CV: $e'),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Failed to download CV.'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -71,7 +57,7 @@ class DownloadCVButton extends StatelessWidget {
         children: [
           Icon(Icons.download, size: 18),
           SizedBox(width: 8),
-          Text("Download CV"),
+          Text('Download CV'),
         ],
       ),
     );
