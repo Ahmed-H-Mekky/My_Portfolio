@@ -1,6 +1,101 @@
 {
   "projects": [
     {
+"name" :"CRM Codxi",
+"images":[
+"projectsScreens/codxi/codxi1.jpg",
+"projectsScreens/codxi/codxi2.jpg",
+"projectsScreens/codxi/codxi3.jpg",
+"projectsScreens/codxi/codxi4.jpg",
+"projectsScreens/codxi/codxi5.jpg",
+"projectsScreens/codxi/codxi6.jpg",
+"projectsScreens/codxi/codxi7.jpg",
+"projectsScreens/codxi/codxi8.jpg",
+"projectsScreens/codxi/codxi9.jpg",
+"projectsScreens/codxi/codxi10.jpg",
+"projectsScreens/codxi/codxi11.jpg",
+"projectsScreens/codxi/codxi12.jpg",
+"projectsScreens/codxi/codxi13.jpg",
+"projectsScreens/codxi/codxi14.jpg",
+"projectsScreens/codxi/codxi15.jpg",
+"projectsScreens/codxi/codxi16.jpg",
+"projectsScreens/codxi/codxi17.jpg",
+"projectsScreens/codxi/codxi18.jpg",
+"projectsScreens/codxi/codxi19.jpg",
+"projectsScreens/codxi/codxi20.jpg",
+"projectsScreens/codxi/codxi21.jpg",
+"projectsScreens/codxi/codxi22.jpg",
+"projectsScreens/codxi/codxi23.jpg",
+"projectsScreens/codxi/codxi24.jpg",
+"projectsScreens/codxi/codxi25.jpg",
+"projectsScreens/codxi/codxi26.jpg",
+"projectsScreens/codxi/codxi27.jpg",
+"projectsScreens/codxi/codxi28.jpg",
+"projectsScreens/codxi/codxi29.jpg",
+"projectsScreens/codxi/codxi30.jpg",
+"projectsScreens/codxi/codxi31.jpg"
+]
+
+    },
+    
+{
+"name":"جولة",
+"images":[
+ "projectsScreens/jola/jol1.jpg",
+"projectsScreens/jola/jol2.jpg",
+"projectsScreens/jola/jol3.jpg",
+"projectsScreens/jola/jol4.jpg",
+"projectsScreens/jola/jol5.jpg",
+"projectsScreens/jola/jol6.jpg",
+"projectsScreens/jola/jol7.jpg",
+"projectsScreens/jola/jol8.jpg",
+"projectsScreens/jola/jol9.jpg",
+"projectsScreens/jola/jol10.jpg",
+"projectsScreens/jola/jol11.jpg",
+"projectsScreens/jola/jol12.jpg",
+"projectsScreens/jola/jol13.jpg",
+"projectsScreens/jola/jol14.jpg",
+"projectsScreens/jola/jol15.jpg",
+"projectsScreens/jola/jol16.jpg",
+"projectsScreens/jola/jol17.jpg",
+"projectsScreens/jola/jol18.jpg"
+]
+},
+{      
+"name":"H & M Store",
+"images":
+[
+"projectsScreens/h&m_store/h&m_store1.jpg",
+"projectsScreens/h&m_store/h&m_store2.jpg",
+"projectsScreens/h&m_store/h&m_store3.jpg",
+"projectsScreens/h&m_store/h&m_store4.jpg",
+"projectsScreens/h&m_store/h&m_store5.jpg",
+"projectsScreens/h&m_store/h&m_store6.jpg",
+"projectsScreens/h&m_store/h&m_store7.jpg",
+"projectsScreens/h&m_store/h&m_store8.jpg",
+"projectsScreens/h&m_store/h&m_store9.jpg"
+
+]
+
+
+},
+
+    {
+      "name": "Sabayik",
+      "images": [
+ "projectsScreens/sbaek/sbaek1.jpg",
+"projectsScreens/sbaek/sbaek2.jpg",
+"projectsScreens/sbaek/sbaek3.jpg",
+"projectsScreens/sbaek/sbaek4.jpg",
+"projectsScreens/sbaek/sbaek5.jpg",
+"projectsScreens/sbaek/sbaek6.jpg",
+"projectsScreens/sbaek/sbaek7.jpg",
+"projectsScreens/sbaek/sbaek8.jpg",
+"projectsScreens/sbaek/sbaek9.jpg"
+      ]
+    },
+
+    {
       "name": "Global Advice",
       "images": [
         "projectsScreens/GlobalAdvice/Screenshot_20251027-102303.jpg",
@@ -11,6 +106,31 @@
         "projectsScreens/GlobalAdvice/Screenshot_20251027-102439.jpg"
       ]
     },
+
+
+ {
+      "name": "معين الحافظ ",
+      "images": [
+      "projectsScreens/mo3in/mo3in1.jpg",
+"projectsScreens/mo3in/mo3in2.jpg",
+"projectsScreens/mo3in/mo3in3.jpg",
+"projectsScreens/mo3in/mo3in4.jpg",
+"projectsScreens/mo3in/mo3in5.jpg",
+"projectsScreens/mo3in/mo3in6.jpg",
+"projectsScreens/mo3in/mo3in7.jpg",
+"projectsScreens/mo3in/mo3in8.jpg",
+"projectsScreens/mo3in/mo3in9.jpg",
+"projectsScreens/mo3in/mo3in10.jpg",
+"projectsScreens/mo3in/mo3in11.jpg",
+"projectsScreens/mo3in/mo3in12.jpg",
+"projectsScreens/mo3in/mo3in13.jpg",
+"projectsScreens/mo3in/mo3in14.jpg",
+"projectsScreens/mo3in/mo3in15.jpg",
+"projectsScreens/mo3in/mo3in16.jpg"
+      ]
+    },
+
+
     {
       "name": "Islamic Yard",
       "images": [
@@ -53,68 +173,20 @@
         "projectsScreens/Learnu/Screenshot_20251027-100025.jpg"
       ]
     },
+   
     {
-      "name": "Multirun Alforsan",
+      "name": "مجموعة نفاذ ",
       "images": [
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-204629.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-204632.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-204635.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-212838.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-212908.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-212915.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250805-212919.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250806-233747.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250806-233754.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-001959.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-002007.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-002013.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-002020.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-002033.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250808-002056.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-114608.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-114612.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-144902.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-144926.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-144959.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-145022.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-145619.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-145625.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-163659.jpg",
-        "projectsScreens/MultirunAlforsan/Screenshot_20250816-163716.jpg"
+      "projectsScreens/nafaz/nafaz1.jpg",
+"projectsScreens/nafaz/nafaz2.jpg",
+"projectsScreens/nafaz/nafaz3.jpg",
+"projectsScreens/nafaz/nafaz4.jpg",
+"projectsScreens/nafaz/nafaz5.jpg",
+"projectsScreens/nafaz/nafaz6.jpg",
+"projectsScreens/nafaz/nafaz7.jpg"
       ]
     },
-    {
-      "name": "Qannuni",
-      "images": [
-        "projectsScreens/Qannuni/Screenshot_20251027-104252.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104318.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104323.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104351.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104402.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104409.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104439.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104450.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104453.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104504.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104521.jpg",
-        "projectsScreens/Qannuni/Screenshot_20251027-104556.jpg"
-      ]
-    },
-    {
-      "name": "Temry",
-      "images": [
-        "projectsScreens/Temry/Screenshot_20251027-101811.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-101835.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-101855.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-101902.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-101907.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-101945.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-102030.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-102052.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-102123.jpg",
-        "projectsScreens/Temry/Screenshot_20251027-102130.jpg"
-      ]
-    },
+   
     {
       "name": "The Lamb",
       "images": [

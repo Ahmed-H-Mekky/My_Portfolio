@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../widgets/projects_carusol.dart';
 
 class Projectssection extends StatelessWidget {
